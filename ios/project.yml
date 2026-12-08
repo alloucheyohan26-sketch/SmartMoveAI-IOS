@@ -1,0 +1,38 @@
+# Description du projet iOS (lue par XcodeGen sur le Mac virtuel de GitHub)
+name: SmartMoveAI
+options:
+  bundleIdPrefix: com.smartmoveai
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  SmartMoveAI:
+    type: application
+    platform: iOS
+    sources:
+      - SmartMoveAI
+    info:
+      path: SmartMoveAI/Info.plist
+      properties:
+        CFBundleDisplayName: SmartMove AI
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIBackgroundModes:
+          - location
+        NSLocationWhenInUseUsageDescription: "SmartMove AI garde la localisation active pendant un enregistrement pour continuer à mesurer les capteurs écran éteint. Ta position n'est pas enregistrée."
+        NSMotionUsageDescription: "SmartMove AI mesure l'accéléromètre et le gyroscope pour reconnaître ton mode de déplacement."
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.smartmoveai.app
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGN_IDENTITY: ""

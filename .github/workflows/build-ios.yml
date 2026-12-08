@@ -1,0 +1,45 @@
+# Compile l'appli iPhone sur un Mac de GitHub et fournit le fichier SmartMoveAI.ipa
+name: Construire l'appli iPhone
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer XcodeGen
+        run: brew install xcodegen
+
+      - name: Créer le projet Xcode
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Compiler l'appli (sans signature)
+        working-directory: ios
+        run: |
+          xcodebuild -project SmartMoveAI.xcodeproj \
+            -target SmartMoveAI \
+            -configuration Release \
+            -sdk iphoneos \
+            SYMROOT="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Fabriquer le fichier .ipa
+        working-directory: ios
+        run: |
+          mkdir -p Payload
+          cp -R build/Release-iphoneos/SmartMoveAI.app Payload/
+          zip -qry SmartMoveAI.ipa Payload
+          ls -lh SmartMoveAI.ipa
+
+      - name: Mettre le .ipa à télécharger
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmartMoveAI-ipa
+          path: ios/SmartMoveAI.ipa
