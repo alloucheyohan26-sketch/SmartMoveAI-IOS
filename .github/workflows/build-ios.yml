@@ -5,6 +5,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-15
@@ -43,3 +46,15 @@ jobs:
         with:
           name: SmartMoveAI-ipa
           path: ios/SmartMoveAI.ipa
+
+      - name: Publier le .ipa (lien de téléchargement direct)
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: SmartMove AI – version ${{ github.run_number }}
+          make_latest: true
+          body: |
+            Appli iPhone SmartMove AI, à installer avec Sideloadly.
+            Téléchargement direct : SmartMoveAI.ipa ci-dessous.
+          files: ios/SmartMoveAI.ipa
